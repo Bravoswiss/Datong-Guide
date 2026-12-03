@@ -140,6 +140,7 @@ const dayRank = {};
 DAY_ORDER.forEach((d,i) => dayRank[d] = i);
 function timeRank(t){
   const s = (t||'').trim();
+  if (!s) return 0; // arrival / departure with no time: keep first in its day
   const m = s.match(/^(\d{1,2}):(\d{2})/);
   if (m) return (+m[1])*60 + (+m[2]);
   if (/^Morning/i.test(s)) return 6*60;
